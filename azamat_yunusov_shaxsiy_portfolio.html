@@ -1,0 +1,1008 @@
+<!-- ... existing code ... -->
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script>
+        if (typeof tailwind !== 'undefined') {
+            tailwind.config = {
+                darkMode: 'class',
+                theme: {
+                    extend: {
+                        fontFamily: {
+                            sans: ['Inter', 'sans-serif'],
+                            heading: ['Plus Jakarta Sans', 'sans-serif'],
+                        },
+                        colors: {
+                            navy: {
+                                800: '#10203b',
+                                900: '#0a1426',
+                                950: '#060c18',
+                            },
+                            emerald: {
+                                450: '#10b981',
+                                550: '#059669',
+                            },
+                            gold: {
+                                400: '#fbbf24',
+                                500: '#f59e0b',
+                                600: '#d97706',
+                            }
+                        },
+                        animation: {
+                            'float': 'float 6s ease-in-out infinite',
+                            'pulse-slow': 'pulse 4s cubic-bezier(0.4, 0, 0.6, 1) infinite',
+                        },
+                        keyframes: {
+                            float: {
+                                '0%, 100%': { transform: 'translateY(0)' },
+                                '50%': { transform: 'translateY(-10px)' },
+                            }
+                        }
+                    }
+                }
+            };
+        }
+    </script>
+
+    <!-- Maxsus Executive Mikro-Animatsiyalar va Spotlight Effekti -->
+    <style>
+        .font-heading {
+            font-family: 'Plus Jakarta Sans', 'Inter', sans-serif;
+        }
+        .animate-float {
+            animation: float 6s ease-in-out infinite;
+        }
+        .animate-pulse-slow {
+            animation: pulse 4s cubic-bezier(0.4, 0, 0.6, 1) infinite;
+        }
+        @keyframes float {
+            0%, 100% { transform: translateY(0); }
+            50% { transform: translateY(-10px); }
+        }
+
+        /* Kursor spotlight va 3D karta effekti */
+        .spotlight-card {
+            position: relative;
+            overflow: hidden;
+            transition: transform 0.35s cubic-bezier(0.22, 1, 0.36, 1), box-shadow 0.35s ease, border-color 0.35s ease;
+            will-change: transform;
+        }
+        .spotlight-card::before {
+            content: "";
+            position: absolute;
+            inset: 0;
+            background: radial-gradient(
+                450px circle at var(--mouse-x, 50%) var(--mouse-y, 50%),
+                rgba(16, 185, 129, 0.14),
+                transparent 45%
+            );
+            opacity: 0;
+            transition: opacity 0.35s ease;
+            pointer-events: none;
+            z-index: 1;
+        }
+        .dark .spotlight-card::before {
+            background: radial-gradient(
+                450px circle at var(--mouse-x, 50%) var(--mouse-y, 50%),
+                rgba(16, 185, 129, 0.20),
+                transparent 45%
+            );
+        }
+        .spotlight-card:hover::before {
+            opacity: 1;
+        }
+
+        /* Ikonka qutilari uchun umumiy jonli harakat */
+        .icon-box {
+            transition: transform 0.4s cubic-bezier(0.34, 1.56, 0.64, 1), box-shadow 0.4s ease, background-color 0.3s ease;
+        }
+        .group:hover .icon-box,
+        .icon-trigger:hover .icon-box {
+            transform: translateY(-4px) scale(1.08);
+            box-shadow: 0 12px 24px -6px rgba(16, 185, 129, 0.32);
+        }
+
+        /* Maxsus Ikonka Animatsiyalari */
+        @keyframes planeFly {
+            0% { transform: translate(0, 0) rotate(0deg); }
+            40% { transform: translate(4px, -4px) rotate(-8deg); }
+            70% { transform: translate(-2px, 2px) rotate(4deg); }
+            100% { transform: translate(2px, -2px) rotate(-4deg); }
+        }
+        @keyframes phoneRing {
+            0%, 100% { transform: rotate(0deg); }
+            15% { transform: rotate(16deg); }
+            30% { transform: rotate(-14deg); }
+            45% { transform: rotate(12deg); }
+            60% { transform: rotate(-10deg); }
+            75% { transform: rotate(6deg); }
+        }
+        @keyframes medalShine {
+            0%, 100% { transform: scale(1) rotate(0deg); filter: brightness(1); }
+            50% { transform: scale(1.16) rotate(-8deg); filter: brightness(1.3); }
+        }
+        @keyframes rocketLaunch {
+            0%, 100% { transform: translate(0, 0); }
+            50% { transform: translate(3px, -4px) scale(1.12); }
+        }
+        @keyframes chartClimb {
+            0%, 100% { transform: translateY(0) scale(1); }
+            50% { transform: translateY(-3px) scale(1.15); }
+        }
+        @keyframes calcTap {
+            0%, 100% { transform: scale(1); }
+            35% { transform: scale(0.9) rotate(-4deg); }
+            70% { transform: scale(1.12) rotate(3deg); }
+        }
+
+        .group:hover .anim-telegram, .icon-trigger:hover .anim-telegram {
+            animation: planeFly 0.65s ease-in-out forwards;
+        }
+        .group:hover .anim-phone, .icon-trigger:hover .anim-phone {
+            animation: phoneRing 0.7s ease-in-out;
+        }
+        .group:hover .anim-insta, .icon-trigger:hover .anim-insta {
+            transform: scale(1.18) rotate(8deg);
+            transition: transform 0.35s cubic-bezier(0.34, 1.56, 0.64, 1);
+        }
+        .group:hover .anim-medal, .icon-trigger:hover .anim-medal {
+            animation: medalShine 0.75s ease-in-out;
+        }
+        .group:hover .anim-rocket, .icon-trigger:hover .anim-rocket {
+            animation: rocketLaunch 0.6s ease-in-out;
+        }
+        .group:hover .anim-chart, .icon-trigger:hover .anim-chart {
+            animation: chartClimb 0.6s ease-in-out;
+        }
+        .group:hover .anim-calc, .icon-trigger:hover .anim-calc {
+            animation: calcTap 0.55s ease-in-out;
+        }
+
+        /* Tugma ustidan yaltirash (Shimmer) effekti */
+        .btn-shimmer {
+            position: relative;
+            overflow: hidden;
+        }
+        .btn-shimmer::after {
+            content: "";
+            position: absolute;
+            top: 0;
+            left: -120%;
+            width: 60%;
+            height: 100%;
+            background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.28), transparent);
+            transform: skewX(-20deg);
+            transition: left 0.65s ease;
+        }
+        .btn-shimmer:hover::after {
+            left: 140%;
+        }
+
+        /* Scroll-Reveal animatsiyasi */
+        .reveal-item {
+            opacity: 0;
+            transform: translateY(24px);
+            transition: opacity 0.7s cubic-bezier(0.22, 1, 0.36, 1), transform 0.7s cubic-bezier(0.22, 1, 0.36, 1);
+        }
+        .reveal-item.is-visible {
+            opacity: 1;
+            transform: translateY(0);
+        }
+
+        /* Ko'nikma progress bar animatsiyasi */
+        .skill-fill {
+            width: 0%;
+            transition: width 1.2s cubic-bezier(0.22, 1, 0.36, 1);
+        }
+    </style>
+</head>
+<body class="bg-slate-50 text-slate-800 dark:bg-navy-950 dark:text-slate-100 transition-colors duration-300 antialiased selection:bg-emerald-500 selection:text-white">
+
+    <!-- O‘qish jarayoni chizig‘i (Scroll Progress Bar) -->
+    <div id="scroll-progress" class="fixed top-0 left-0 h-[3px] bg-gradient-to-r from-emerald-500 via-teal-400 to-gold-400 z-50 transition-all duration-100" style="width: 0%"></div>
+
+    <!-- Toast Bildirishnoma (Xabar yuborilganda yoki nusxalanganda chiqadi) -->
+    <div id="toast" class="fixed bottom-5 right-5 z-50 transform translate-y-24 opacity-0 transition-all duration-300 pointer-events-none">
+<!-- ... existing code ... -->
+                    <!-- Harakatga undovchi tugmalar (CTA) -->
+                    <div class="flex flex-col sm:flex-row items-center justify-center lg:justify-start gap-3.5 pt-2">
+                        <a href="#boglanish" class="btn-shimmer group w-full sm:w-auto px-7 py-3.5 rounded-2xl bg-gradient-to-r from-emerald-600 to-teal-600 hover:from-emerald-500 hover:to-teal-500 text-white font-semibold text-sm sm:text-base shadow-lg shadow-emerald-600/25 flex items-center justify-center gap-2.5 transition transform hover:-translate-y-0.5">
+                            <i class="fa-regular fa-paper-plane anim-telegram"></i>
+                            <span>Men bilan bog‘lanish</span>
+                        </a>
+                        <a href="#tajriba" class="group w-full sm:w-auto px-7 py-3.5 rounded-2xl bg-white dark:bg-navy-900 hover:bg-slate-100 dark:hover:bg-navy-800 text-navy-900 dark:text-white border border-slate-200 dark:border-slate-700 font-semibold text-sm sm:text-base flex items-center justify-center gap-2.5 transition">
+                            <i class="fa-solid fa-briefcase text-emerald-600 dark:text-emerald-400 group-hover:scale-110 transition-transform"></i>
+                            <span>Tajribamni ko‘rish</span>
+                        </a>
+                    </div>
+                </div>
+
+                <!-- O‘ng ustun: Executive Fintech Vizual Karta -->
+                <div class="lg:col-span-5 reveal-item">
+                    <div class="relative mx-auto max-w-md">
+                        <!-- Orqa fon karta effekti -->
+                        <div class="absolute -inset-2 rounded-3xl bg-gradient-to-tr from-emerald-500/25 via-gold-500/20 to-navy-800/20 blur-xl animate-pulse-slow"></div>
+                        
+                        <div class="spotlight-card tilt-card relative bg-navy-900 dark:bg-navy-900 text-white rounded-3xl p-6 sm:p-7 border border-slate-700/70 shadow-2xl">
+                            <!-- Karta yuqorisi -->
+                            <div class="relative z-10 flex items-center justify-between pb-5 border-b border-slate-800">
+                                <div class="flex items-center gap-3.5">
+                                    <div class="w-14 h-14 rounded-2xl bg-gradient-to-br from-emerald-400 to-teal-600 flex items-center justify-center text-navy-950 font-heading font-extrabold text-xl shadow-inner">
+                                        AY
+                                    </div>
+                                    <div>
+                                        <h2 class="font-heading font-bold text-lg text-white">Azamat Yunusov</h2>
+                                        <p class="text-xs text-emerald-400 font-medium">Buxgalteriya & E-Commerce</p>
+                                    </div>
+                                </div>
+                                <span class="group px-3 py-1 rounded-xl bg-amber-500/15 border border-amber-400/30 text-gold-400 text-xs font-bold flex items-center gap-1.5 cursor-default">
+                                    <i class="fa-solid fa-certificate anim-medal"></i> Qizil Diplom
+                                </span>
+                            </div>
+
+                            <!-- 4 ta Asosiy Ko‘rsatkich (Stats Grid) -->
+                            <div class="relative z-10 grid grid-cols-2 gap-3.5 my-5">
+                                <div class="group p-3.5 rounded-2xl bg-navy-800/80 border border-slate-700/50 hover:border-emerald-500/50 transition">
+                                    <div class="icon-box w-9 h-9 rounded-xl bg-emerald-500/20 text-emerald-400 flex items-center justify-center mb-2">
+                                        <i class="fa-solid fa-graduation-cap text-sm anim-chart"></i>
+                                    </div>
+                                    <p class="text-xs text-slate-400">Ta’lim darajasi</p>
+                                    <p class="font-heading font-bold text-sm text-white mt-0.5">10-sinf A'lochi</p>
+                                </div>
+
+                                <div class="group p-3.5 rounded-2xl bg-navy-800/80 border border-slate-700/50 hover:border-amber-500/50 transition">
+                                    <div class="icon-box w-9 h-9 rounded-xl bg-amber-500/20 text-gold-400 flex items-center justify-center mb-2">
+                                        <i class="fa-solid fa-medal text-sm anim-medal"></i>
+                                    </div>
+                                    <p class="text-xs text-slate-400">Buxgalteriya</p>
+                                    <p class="font-heading font-bold text-sm text-white mt-0.5">Qizil Diplom</p>
+                                </div>
+
+                                <div class="group p-3.5 rounded-2xl bg-navy-800/80 border border-slate-700/50 hover:border-purple-500/50 transition">
+                                    <div class="icon-box w-9 h-9 rounded-xl bg-purple-500/20 text-purple-400 flex items-center justify-center mb-2">
+                                        <i class="fa-solid fa-store text-sm anim-rocket"></i>
+                                    </div>
+                                    <p class="text-xs text-slate-400">Savdo platformasi</p>
+                                    <p class="font-heading font-bold text-sm text-white mt-0.5">Uzum Market</p>
+                                </div>
+
+                                <div class="group p-3.5 rounded-2xl bg-navy-800/80 border border-slate-700/50 hover:border-sky-500/50 transition">
+                                    <div class="icon-box w-9 h-9 rounded-xl bg-sky-500/20 text-sky-400 flex items-center justify-center mb-2">
+                                        <i class="fa-solid fa-crown text-sm anim-medal"></i>
+                                    </div>
+                                    <p class="text-xs text-slate-400">Najot Ta’lim</p>
+                                    <p class="font-heading font-bold text-sm text-white mt-0.5">Maktab Vaziri</p>
+                                </div>
+                            </div>
+
+                            <!-- Moliyaviy tamoyil satri -->
+                            <div class="group relative z-10 p-3.5 rounded-2xl bg-gradient-to-r from-emerald-500/15 to-teal-500/10 border border-emerald-500/25 flex items-center justify-between">
+                                <div class="flex items-center gap-2.5">
+                                    <i class="fa-solid fa-chart-line text-emerald-400 anim-chart"></i>
+                                    <span class="text-xs font-medium text-slate-200">Hisob-kitob aniqligi va shaffoflik</span>
+                                </div>
+                                <span class="text-xs font-bold text-emerald-400">100%</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Men Haqimda Bo‘limi -->
+    <section id="men-haqimda" class="py-16 sm:py-24 bg-white dark:bg-navy-900/50 border-y border-slate-200/70 dark:border-slate-800/70">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="max-w-3xl mx-auto text-center mb-12 reveal-item">
+                <span class="inline-block px-3.5 py-1.5 rounded-xl bg-emerald-500/10 text-emerald-700 dark:text-emerald-400 font-semibold text-xs uppercase tracking-wider mb-3">
+                    Shaxsiy Profil
+                </span>
+                <h2 class="font-heading font-extrabold text-3xl sm:text-4xl text-navy-900 dark:text-white">
+                    Men haqimda
+                </h2>
+            </div>
+
+            <div class="grid lg:grid-cols-12 gap-8 items-stretch">
+                <!-- Asosiy Biografiya Kartasi -->
+                <div class="reveal-item spotlight-card lg:col-span-8 bg-slate-50 dark:bg-navy-900 rounded-3xl p-6 sm:p-10 border border-slate-200/80 dark:border-slate-800 shadow-sm flex flex-col justify-between">
+                    <div class="relative z-10 space-y-5 text-base sm:text-lg text-slate-700 dark:text-slate-300 leading-relaxed">
+                        <p>
+                            Men Namanganlik <strong class="text-navy-900 dark:text-white font-semibold">Azamat Yunusovman</strong>, 10-sinf o‘quvchisiman. Asosiy yo‘nalishim — <span class="text-emerald-600 dark:text-emerald-400 font-medium">buxgalteriya hisobi, moliyaviy hisob-kitob va savdo-sotiq jarayonlarini boshqarish</span>. Buxgalteriya yo‘nalishini <strong class="text-amber-600 dark:text-gold-400 font-semibold">Qizil diplom</strong> bilan tamomlaganman, bu esa raqamlar va moliyaviy hujjatlar bilan ishlashdagi mustahkam nazariy bazamdir.
+                        </p>
+                        <p>
+                            Nazariy bilimlarni amaliyot bilan bog‘lab, shaxsiy brend do‘konim hamda <strong class="text-navy-900 dark:text-white font-semibold">Uzum Market</strong> platformasida savdo-sotiq, kirim-chiqim, tannarx va foyda hisob-kitobini yuritib kelaman. Bundan tashqari, <strong class="text-navy-900 dark:text-white font-semibold">Najot Ta'lim</strong> maktabida <strong class="text-emerald-600 dark:text-emerald-400 font-semibold">Vazir</strong> lavozimida faoliyat yuritib, liderlik, jamoani boshqarish va yuqori mas'uliyatni o‘z zimmaga olish tajribasiga egaman.
+                        </p>
+                        <div class="p-5 rounded-2xl bg-white dark:bg-navy-800/80 border-l-4 border-emerald-500 shadow-sm">
+                            <p class="font-medium text-navy-900 dark:text-white italic">
+                                “Maqsadim — aniqlik, tartib va zamonaviy yondashuvlar orqali bizneslarning hisob-kitobini shaffof va samarali yuritishga hissa qo‘shish.”
+                            </p>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- 3 ta Asosiy Qadriyat (Values) -->
+                <div class="lg:col-span-4 flex flex-col gap-4 justify-between">
+                    <div class="reveal-item group spotlight-card bg-slate-50 dark:bg-navy-900 rounded-3xl p-6 border border-slate-200/80 dark:border-slate-800 hover:border-emerald-500/50 transition">
+                        <div class="relative z-10">
+                            <div class="icon-box w-12 h-12 rounded-2xl bg-emerald-500/15 text-emerald-600 dark:text-emerald-400 flex items-center justify-center text-xl mb-4">
+                                <i class="fa-solid fa-bullseye anim-chart"></i>
+                            </div>
+                            <h3 class="font-heading font-bold text-lg text-navy-900 dark:text-white mb-1.5">Aniqlik</h3>
+                            <p class="text-sm text-slate-600 dark:text-slate-400 leading-relaxed">
+                                Har bir so‘m, tannarx va foyda ko‘rsatkichlarini xatosiz hamda hujjatlar asosida hisoblash tamoyili.
+                            </p>
+                        </div>
+                    </div>
+
+                    <div class="reveal-item group spotlight-card bg-slate-50 dark:bg-navy-900 rounded-3xl p-6 border border-slate-200/80 dark:border-slate-800 hover:border-amber-500/50 transition">
+                        <div class="relative z-10">
+                            <div class="icon-box w-12 h-12 rounded-2xl bg-amber-500/15 text-amber-600 dark:text-gold-400 flex items-center justify-center text-xl mb-4">
+                                <i class="fa-solid fa-layer-group anim-calc"></i>
+                            </div>
+                            <h3 class="font-heading font-bold text-lg text-navy-900 dark:text-white mb-1.5">Tartib</h3>
+                            <p class="text-sm text-slate-600 dark:text-slate-400 leading-relaxed">
+                                Kirim-chiqim operatsiyalari va moliyaviy hisobotlarni tizimli ravishda tartibga solish.
+                            </p>
+                        </div>
+                    </div>
+
+                    <div class="reveal-item group spotlight-card bg-slate-50 dark:bg-navy-900 rounded-3xl p-6 border border-slate-200/80 dark:border-slate-800 hover:border-sky-500/50 transition">
+                        <div class="relative z-10">
+                            <div class="icon-box w-12 h-12 rounded-2xl bg-sky-500/15 text-sky-600 dark:text-sky-400 flex items-center justify-center text-xl mb-4">
+                                <i class="fa-solid fa-rocket anim-rocket"></i>
+                            </div>
+                            <h3 class="font-heading font-bold text-lg text-navy-900 dark:text-white mb-1.5">Zamonaviy Yondashuv</h3>
+                            <p class="text-sm text-slate-600 dark:text-slate-400 leading-relaxed">
+                                Raqamli platformalar va zamonaviy boshqaruv vositalari yordamida biznes samaradorligini oshirish.
+                            </p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Amaliy Tajriba va Faoliyat Bo‘limi -->
+    <section id="tajriba" class="py-16 sm:py-24">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="max-w-3xl mx-auto text-center mb-14 reveal-item">
+                <span class="inline-block px-3.5 py-1.5 rounded-xl bg-emerald-500/10 text-emerald-700 dark:text-emerald-400 font-semibold text-xs uppercase tracking-wider mb-3">
+                    Karyera va Yutuqlar
+                </span>
+                <h2 class="font-heading font-extrabold text-3xl sm:text-4xl text-navy-900 dark:text-white">
+                    Amaliy Tajriba va Faoliyat
+                </h2>
+                <p class="text-slate-600 dark:text-slate-400 mt-3 text-base">
+                    Nazariy bilimlar, real savdo amaliyoti va jamoaviy boshqaruv tajribasi
+                </p>
+            </div>
+
+            <div class="grid md:grid-cols-3 gap-6 lg:gap-8">
+                <!-- 1-Tajriba: Shaxsiy Brend Do'koni va Uzum Market -->
+                <div class="reveal-item group spotlight-card tilt-card bg-white dark:bg-navy-900 rounded-3xl p-7 border border-slate-200/80 dark:border-slate-800 shadow-sm hover:shadow-xl hover:border-purple-500/40 flex flex-col justify-between">
+                    <div class="relative z-10">
+                        <div class="flex items-center justify-between mb-6">
+                            <div class="icon-box w-14 h-14 rounded-2xl bg-purple-500/15 text-purple-600 dark:text-purple-400 flex items-center justify-center text-2xl">
+                                <i class="fa-solid fa-bag-shopping anim-rocket"></i>
+                            </div>
+                            <span class="px-3 py-1 rounded-xl bg-emerald-500/10 text-emerald-700 dark:text-emerald-400 text-xs font-semibold">
+                                Amaliy Biznes
+                            </span>
+                        </div>
+                        <h3 class="font-heading font-bold text-xl text-navy-900 dark:text-white mb-2">
+                            Shaxsiy Brend Do‘koni va Uzum Market
+                        </h3>
+                        <p class="text-xs font-semibold text-purple-600 dark:text-purple-400 uppercase tracking-wide mb-4">
+                            Savdo va Moliyaviy Boshqaruv
+                        </p>
+                        <p class="text-sm text-slate-600 dark:text-slate-400 leading-relaxed mb-5">
+                            Shaxsiy brend do‘koni hamda Uzum Market marketpleysida to‘liq savdo-sotiq operatsiyalarini yuritish va moliyaviy nazorat.
+                        </p>
+                    </div>
+                    <ul class="relative z-10 space-y-2.5 pt-4 border-t border-slate-100 dark:border-slate-800 text-sm text-slate-700 dark:text-slate-300">
+                        <li class="flex items-start gap-2.5">
+                            <i class="fa-solid fa-circle-check text-emerald-500 mt-1 text-xs"></i>
+                            <span>Kirim-chiqim operatsiyalarini kunlik qayd etish</span>
+                        </li>
+                        <li class="flex items-start gap-2.5">
+                            <i class="fa-solid fa-circle-check text-emerald-500 mt-1 text-xs"></i>
+                            <span>Mahsulot tannarxi kalkulyatsiyasi va narx siyosati</span>
+                        </li>
+                        <li class="flex items-start gap-2.5">
+                            <i class="fa-solid fa-circle-check text-emerald-500 mt-1 text-xs"></i>
+                            <span>Sof foyda va marja tahlilini muntazam yuritish</span>
+                        </li>
+                    </ul>
+                </div>
+
+                <!-- 2-Tajriba: Najot Ta'lim Maktabi — Vazir -->
+                <div class="reveal-item group spotlight-card tilt-card bg-white dark:bg-navy-900 rounded-3xl p-7 border border-slate-200/80 dark:border-slate-800 shadow-sm hover:shadow-xl hover:border-sky-500/40 flex flex-col justify-between">
+                    <div class="relative z-10">
+                        <div class="flex items-center justify-between mb-6">
+                            <div class="icon-box w-14 h-14 rounded-2xl bg-sky-500/15 text-sky-600 dark:text-sky-400 flex items-center justify-center text-2xl">
+                                <i class="fa-solid fa-users-gear anim-chart"></i>
+                            </div>
+                            <span class="px-3 py-1 rounded-xl bg-sky-500/10 text-sky-700 dark:text-sky-400 text-xs font-semibold">
+                                Liderlik
+                            </span>
+                        </div>
+                        <h3 class="font-heading font-bold text-xl text-navy-900 dark:text-white mb-2">
+                            Najot Ta'lim Maktabi — Vazir
+                        </h3>
+                        <p class="text-xs font-semibold text-sky-600 dark:text-sky-400 uppercase tracking-wide mb-4">
+                            Boshqaruv va Jamoaviy Mas'uliyat
+                        </p>
+                        <p class="text-sm text-slate-600 dark:text-slate-400 leading-relaxed mb-5">
+                            Maktab tizimida Vazir lavozimida faoliyat olib borib, o‘quvchilar jamoasini boshqarish va tashkiliy jarayonlarga rahbarlik qilish.
+                        </p>
+                    </div>
+                    <ul class="relative z-10 space-y-2.5 pt-4 border-t border-slate-100 dark:border-slate-800 text-sm text-slate-700 dark:text-slate-300">
+                        <li class="flex items-start gap-2.5">
+                            <i class="fa-solid fa-circle-check text-emerald-500 mt-1 text-xs"></i>
+                            <span>Jamoani samarali boshqarish va muvofiqlashtirish</span>
+                        </li>
+                        <li class="flex items-start gap-2.5">
+                            <i class="fa-solid fa-circle-check text-emerald-500 mt-1 text-xs"></i>
+                            <span>Strategik tashabbuslarni ilgari surish va amalga oshirish</span>
+                        </li>
+                        <li class="flex items-start gap-2.5">
+                            <i class="fa-solid fa-circle-check text-emerald-500 mt-1 text-xs"></i>
+                            <span>Yuqori mas'uliyat va intizom muhitini shakllantirish</span>
+                        </li>
+                    </ul>
+                </div>
+
+                <!-- 3-Tajriba: Buxgalteriya Ta'limi — Qizil Diplom -->
+                <div class="reveal-item group spotlight-card tilt-card bg-white dark:bg-navy-900 rounded-3xl p-7 border border-amber-400/40 dark:border-gold-500/30 shadow-sm hover:shadow-xl hover:border-amber-500/60 flex flex-col justify-between relative overflow-hidden">
+                    <div class="absolute top-0 right-0 w-24 h-24 bg-amber-400/10 rounded-bl-full -z-0"></div>
+                    <div class="relative z-10">
+                        <div class="flex items-center justify-between mb-6">
+                            <div class="icon-box w-14 h-14 rounded-2xl bg-amber-500/15 text-amber-600 dark:text-gold-400 flex items-center justify-center text-2xl">
+                                <i class="fa-solid fa-award anim-medal"></i>
+                            </div>
+                            <span class="px-3 py-1 rounded-xl bg-amber-500/15 text-amber-700 dark:text-gold-400 text-xs font-bold">
+                                Qizil Diplom
+                            </span>
+                        </div>
+                        <h3 class="font-heading font-bold text-xl text-navy-900 dark:text-white mb-2">
+                            Buxgalteriya Ta'limi — Qizil Diplom
+                        </h3>
+                        <p class="text-xs font-semibold text-amber-600 dark:text-gold-400 uppercase tracking-wide mb-4">
+                            Mustahkam Nazariy Baza
+                        </p>
+                        <p class="text-sm text-slate-600 dark:text-slate-400 leading-relaxed mb-5">
+                            Buxgalteriya hisobi yo‘nalishini eng yuqori natijalar bilan — Qizil diplomga tamomlab, moliyaviy tahlil asoslarini mukammal egallash.
+                        </p>
+                    </div>
+                    <ul class="relative z-10 space-y-2.5 pt-4 border-t border-slate-100 dark:border-slate-800 text-sm text-slate-700 dark:text-slate-300">
+                        <li class="flex items-start gap-2.5">
+                            <i class="fa-solid fa-circle-check text-amber-500 mt-1 text-xs"></i>
+                            <span>Moliyaviy hujjatlar va hisobotlar bilan ishlash</span>
+                        </li>
+                        <li class="flex items-start gap-2.5">
+                            <i class="fa-solid fa-circle-check text-amber-500 mt-1 text-xs"></i>
+                            <span>Buxgalteriya balansi va schyotlar tizimi bilimi</span>
+                        </li>
+                        <li class="flex items-start gap-2.5">
+                            <i class="fa-solid fa-circle-check text-amber-500 mt-1 text-xs"></i>
+                            <span>10-sinf maktab darslarida ham a'lochi ko‘rsatkich</span>
+                        </li>
+                    </ul>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Asosiy Ko‘nikmalar Bo‘limi -->
+    <section id="konikmalar" class="py-16 sm:py-24 bg-white dark:bg-navy-900/50 border-y border-slate-200/70 dark:border-slate-800/70">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="max-w-3xl mx-auto text-center mb-14 reveal-item">
+                <span class="inline-block px-3.5 py-1.5 rounded-xl bg-emerald-500/10 text-emerald-700 dark:text-emerald-400 font-semibold text-xs uppercase tracking-wider mb-3">
+                    Professional Salohiyat
+                </span>
+                <h2 class="font-heading font-extrabold text-3xl sm:text-4xl text-navy-900 dark:text-white">
+                    Asosiy Ko‘nikmalar
+                </h2>
+                <p class="text-slate-600 dark:text-slate-400 mt-3 text-base">
+                    Moliya, savdo boshqaruvi va liderlik yo‘nalishlaridagi asosiy kompetensiyalar
+                </p>
+            </div>
+
+            <div class="grid sm:grid-cols-2 lg:grid-cols-3 gap-6">
+                <!-- Ko'nikma 1 -->
+                <div class="reveal-item group spotlight-card bg-slate-50 dark:bg-navy-900 p-6 rounded-3xl border border-slate-200/80 dark:border-slate-800 hover:border-emerald-500/40">
+                    <div class="relative z-10">
+                        <div class="flex items-center justify-between mb-3">
+                            <div class="flex items-center gap-3">
+                                <div class="icon-box w-10 h-10 rounded-xl bg-emerald-500/15 text-emerald-600 dark:text-emerald-400 flex items-center justify-center">
+                                    <i class="fa-solid fa-file-invoice-dollar anim-chart"></i>
+                                </div>
+                                <h3 class="font-heading font-bold text-base text-navy-900 dark:text-white">Moliyaviy Hisob-kitob & Buxgalteriya</h3>
+                            </div>
+                            <span class="text-xs font-bold text-emerald-600 dark:text-emerald-400">96%</span>
+                        </div>
+                        <p class="text-xs text-slate-600 dark:text-slate-400 mb-4">Birlamchi hujjatlar, balans va moliyaviy operatsiyalarni aniq yuritish.</p>
+                        <div class="w-full h-2.5 bg-slate-200 dark:bg-navy-800 rounded-full overflow-hidden">
+                            <div class="skill-fill h-full bg-gradient-to-r from-emerald-500 to-teal-400 rounded-full" data-width="96%"></div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Ko'nikma 2 -->
+                <div class="reveal-item group spotlight-card bg-slate-50 dark:bg-navy-900 p-6 rounded-3xl border border-slate-200/80 dark:border-slate-800 hover:border-amber-500/40">
+                    <div class="relative z-10">
+                        <div class="flex items-center justify-between mb-3">
+                            <div class="flex items-center gap-3">
+                                <div class="icon-box w-10 h-10 rounded-xl bg-amber-500/15 text-amber-600 dark:text-gold-400 flex items-center justify-center">
+                                    <i class="fa-solid fa-calculator anim-calc"></i>
+                                </div>
+                                <h3 class="font-heading font-bold text-base text-navy-900 dark:text-white">Tannarx va Foyda Tahlili</h3>
+                            </div>
+                            <span class="text-xs font-bold text-amber-600 dark:text-gold-400">95%</span>
+                        </div>
+                        <p class="text-xs text-slate-600 dark:text-slate-400 mb-4">Mahsulot tannarxi, komissiyalar va sof foyda marjasini hisoblash.</p>
+                        <div class="w-full h-2.5 bg-slate-200 dark:bg-navy-800 rounded-full overflow-hidden">
+                            <div class="skill-fill h-full bg-gradient-to-r from-amber-500 to-yellow-400 rounded-full" data-width="95%"></div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Ko'nikma 3 -->
+                <div class="reveal-item group spotlight-card bg-slate-50 dark:bg-navy-900 p-6 rounded-3xl border border-slate-200/80 dark:border-slate-800 hover:border-purple-500/40">
+                    <div class="relative z-10">
+                        <div class="flex items-center justify-between mb-3">
+                            <div class="flex items-center gap-3">
+                                <div class="icon-box w-10 h-10 rounded-xl bg-purple-500/15 text-purple-600 dark:text-purple-400 flex items-center justify-center">
+                                    <i class="fa-solid fa-cart-shopping anim-rocket"></i>
+                                </div>
+                                <h3 class="font-heading font-bold text-base text-navy-900 dark:text-white">E-commerce & Uzum Market</h3>
+                            </div>
+                            <span class="text-xs font-bold text-purple-600 dark:text-purple-400">92%</span>
+                        </div>
+                        <p class="text-xs text-slate-600 dark:text-slate-400 mb-4">Onlayn do‘kon aylanmasi, zaxiralar va savdo analitikasini boshqarish.</p>
+                        <div class="w-full h-2.5 bg-slate-200 dark:bg-navy-800 rounded-full overflow-hidden">
+                            <div class="skill-fill h-full bg-gradient-to-r from-purple-500 to-indigo-400 rounded-full" data-width="92%"></div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Ko'nikma 4 -->
+                <div class="reveal-item group spotlight-card bg-slate-50 dark:bg-navy-900 p-6 rounded-3xl border border-slate-200/80 dark:border-slate-800 hover:border-teal-500/40">
+                    <div class="relative z-10">
+                        <div class="flex items-center justify-between mb-3">
+                            <div class="flex items-center gap-3">
+                                <div class="icon-box w-10 h-10 rounded-xl bg-teal-500/15 text-teal-600 dark:text-teal-400 flex items-center justify-center">
+                                    <i class="fa-solid fa-arrow-right-arrow-left anim-chart"></i>
+                                </div>
+                                <h3 class="font-heading font-bold text-base text-navy-900 dark:text-white">Kirim-Chiqim Nazorati</h3>
+                            </div>
+                            <span class="text-xs font-bold text-teal-600 dark:text-teal-400">94%</span>
+                        </div>
+                        <p class="text-xs text-slate-600 dark:text-slate-400 mb-4">Pul oqimlari (Cash Flow) va xarajatlarni optimallashtirish nazorati.</p>
+                        <div class="w-full h-2.5 bg-slate-200 dark:bg-navy-800 rounded-full overflow-hidden">
+                            <div class="skill-fill h-full bg-gradient-to-r from-teal-500 to-emerald-400 rounded-full" data-width="94%"></div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Ko'nikma 5 -->
+                <div class="reveal-item group spotlight-card bg-slate-50 dark:bg-navy-900 p-6 rounded-3xl border border-slate-200/80 dark:border-slate-800 hover:border-sky-500/40">
+                    <div class="relative z-10">
+                        <div class="flex items-center justify-between mb-3">
+                            <div class="flex items-center gap-3">
+                                <div class="icon-box w-10 h-10 rounded-xl bg-sky-500/15 text-sky-600 dark:text-sky-400 flex items-center justify-center">
+                                    <i class="fa-solid fa-people-group anim-medal"></i>
+                                </div>
+                                <h3 class="font-heading font-bold text-base text-navy-900 dark:text-white">Liderlik va Jamoa Boshqaruvi</h3>
+                            </div>
+                            <span class="text-xs font-bold text-sky-600 dark:text-sky-400">93%</span>
+                        </div>
+                        <p class="text-xs text-slate-600 dark:text-slate-400 mb-4">Najot Ta'lim maktabida Vazir sifatida orttirilgan boshqaruv tajribasi.</p>
+                        <div class="w-full h-2.5 bg-slate-200 dark:bg-navy-800 rounded-full overflow-hidden">
+                            <div class="skill-fill h-full bg-gradient-to-r from-sky-500 to-blue-400 rounded-full" data-width="93%"></div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Ko'nikma 6 -->
+                <div class="reveal-item group spotlight-card bg-slate-50 dark:bg-navy-900 p-6 rounded-3xl border border-slate-200/80 dark:border-slate-800 hover:border-green-500/40">
+                    <div class="relative z-10">
+                        <div class="flex items-center justify-between mb-3">
+                            <div class="flex items-center gap-3">
+                                <div class="icon-box w-10 h-10 rounded-xl bg-green-500/15 text-green-600 dark:text-green-400 flex items-center justify-center">
+                                    <i class="fa-solid fa-table anim-calc"></i>
+                                </div>
+                                <h3 class="font-heading font-bold text-base text-navy-900 dark:text-white">Excel / Moliyaviy Jadvalar</h3>
+                            </div>
+                            <span class="text-xs font-bold text-green-600 dark:text-green-400">90%</span>
+                        </div>
+                        <p class="text-xs text-slate-600 dark:text-slate-400 mb-4">Avtomatlashtirilgan hisobot jadvallari va formulalar bilan ishlash.</p>
+                        <div class="w-full h-2.5 bg-slate-200 dark:bg-navy-800 rounded-full overflow-hidden">
+                            <div class="skill-fill h-full bg-gradient-to-r from-green-500 to-emerald-400 rounded-full" data-width="90%"></div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Interaktiv Mini Moliyaviy Kalkulyator Bo‘limi -->
+    <section id="kalkulyator" class="py-16 sm:py-24">
+        <div class="max-w-5xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="text-center mb-10 reveal-item">
+                <span class="inline-block px-3.5 py-1.5 rounded-xl bg-amber-500/10 text-amber-700 dark:text-gold-400 font-semibold text-xs uppercase tracking-wider mb-3">
+                    Executive Moliyaviy Simulyator
+                </span>
+                <h2 class="font-heading font-extrabold text-3xl sm:text-4xl text-navy-900 dark:text-white">
+                    Savdo va Oylik Foyda Kalkulyatori
+                </h2>
+                <p class="text-slate-600 dark:text-slate-400 mt-2.5 text-sm sm:text-base max-w-2xl mx-auto">
+                    Mahsulot sotuv narxi, tannarxi, komissiya va oylik sotuv sonini kiriting — bir donadan foyda, oylik sof daromad, marja va ROI ko‘rsatkichlarini real vaqtda tahlil qiling.
+                </p>
+            </div>
+
+            <div class="reveal-item spotlight-card bg-white dark:bg-navy-900 rounded-3xl p-6 sm:p-8 lg:p-10 border border-slate-200 dark:border-slate-800 shadow-xl">
+                <div class="relative z-10 grid lg:grid-cols-12 gap-8 items-center">
+                    <!-- Kiritish maydonlari -->
+                    <div class="lg:col-span-7 space-y-5">
+                        <div class="grid sm:grid-cols-2 gap-4">
+                            <div>
+                                <label for="calc-revenue" class="block text-sm font-semibold text-slate-700 dark:text-slate-200 mb-2">
+                                    1 dona sotuv narxi (so‘m)
+                                </label>
+                                <div class="relative">
+                                    <input type="number" id="calc-revenue" value="250000" min="0" step="1000" class="w-full px-4 py-3.5 rounded-2xl bg-slate-50 dark:bg-navy-800 border border-slate-200 dark:border-slate-700 text-navy-900 dark:text-white font-semibold focus:outline-none focus:ring-2 focus:ring-emerald-500 transition">
+                                    <span class="absolute right-4 top-1/2 -translate-y-1/2 text-xs font-medium text-slate-400">UZS</span>
+                                </div>
+                            </div>
+
+                            <div>
+                                <label for="calc-quantity" class="block text-sm font-semibold text-slate-700 dark:text-slate-200 mb-2">
+                                    Oylik sotuv hajmi (dona)
+                                </label>
+                                <div class="relative">
+                                    <input type="number" id="calc-quantity" value="40" min="1" step="1" class="w-full px-4 py-3.5 rounded-2xl bg-slate-50 dark:bg-navy-800 border border-slate-200 dark:border-slate-700 text-navy-900 dark:text-white font-semibold focus:outline-none focus:ring-2 focus:ring-emerald-500 transition">
+                                    <span class="absolute right-4 top-1/2 -translate-y-1/2 text-xs font-medium text-slate-400">DONA</span>
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="grid sm:grid-cols-2 gap-4">
+                            <div>
+                                <label for="calc-cost" class="block text-sm font-semibold text-slate-700 dark:text-slate-200 mb-2">
+                                    1 dona mahsulot tannarxi
+                                </label>
+                                <div class="relative">
+                                    <input type="number" id="calc-cost" value="140000" min="0" step="1000" class="w-full px-4 py-3.5 rounded-2xl bg-slate-50 dark:bg-navy-800 border border-slate-200 dark:border-slate-700 text-navy-900 dark:text-white font-semibold focus:outline-none focus:ring-2 focus:ring-emerald-500 transition">
+                                    <span class="absolute right-4 top-1/2 -translate-y-1/2 text-xs font-medium text-slate-400">UZS</span>
+                                </div>
+                            </div>
+
+                            <div>
+                                <label for="calc-expenses" class="block text-sm font-semibold text-slate-700 dark:text-slate-200 mb-2">
+                                    Komissiya / Logistika (1 dona)
+                                </label>
+                                <div class="relative">
+                                    <input type="number" id="calc-expenses" value="35000" min="0" step="1000" class="w-full px-4 py-3.5 rounded-2xl bg-slate-50 dark:bg-navy-800 border border-slate-200 dark:border-slate-700 text-navy-900 dark:text-white font-semibold focus:outline-none focus:ring-2 focus:ring-emerald-500 transition">
+                                    <span class="absolute right-4 top-1/2 -translate-y-1/2 text-xs font-medium text-slate-400">UZS</span>
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="flex flex-wrap items-center justify-between gap-2 pt-1">
+                            <button type="button" id="reset-calc" class="group px-4 py-2 rounded-xl bg-slate-100 dark:bg-navy-800 hover:bg-slate-200 dark:hover:bg-navy-700 text-xs font-semibold text-slate-600 dark:text-slate-300 transition flex items-center gap-1.5">
+                                <i class="fa-solid fa-rotate-right group-hover:rotate-180 transition-transform duration-500"></i>
+                                <span>Namuna qiymatiga qaytarish</span>
+                            </button>
+                            <span class="text-xs text-slate-400">Real vaqtda avtomatik hisoblanadi</span>
+                        </div>
+                    </div>
+
+                    <!-- Natijalar paneli -->
+                    <div class="lg:col-span-5 bg-navy-900 text-white rounded-3xl p-6 sm:p-7 border border-slate-800 space-y-5 shadow-inner">
+                        <div class="flex items-center justify-between border-b border-slate-800 pb-3.5">
+                            <span class="text-xs font-semibold uppercase tracking-wider text-slate-400">Moliyaviy tahlil</span>
+                            <span id="profit-badge" class="px-2.5 py-1 rounded-lg bg-emerald-500/20 text-emerald-400 text-xs font-bold">Yuqori rentabellik</span>
+                        </div>
+
+                        <div>
+                            <p class="text-xs text-slate-400 mb-1">Oylik umumiy sof foyda</p>
+                            <p id="result-monthly-profit" class="font-heading font-extrabold text-3xl sm:text-4xl text-emerald-400">
+                                3 000 000 so‘m
+                            </p>
+                            <p class="text-xs text-slate-400 mt-1">
+                                1 donadan sof foyda: <span id="result-unit-profit" class="text-white font-semibold">75 000 so‘m</span>
+                            </p>
+                        </div>
+
+                        <div class="grid grid-cols-2 gap-3 pt-1">
+                            <div class="p-3.5 rounded-2xl bg-navy-800/90 border border-slate-700/60">
+                                <p class="text-[11px] text-slate-400">Sof marja (Margin)</p>
+                                <p id="result-margin" class="font-heading font-bold text-lg text-white mt-0.5">30.0%</p>
+                            </div>
+                            <div class="p-3.5 rounded-2xl bg-navy-800/90 border border-slate-700/60">
+                                <p class="text-[11px] text-slate-400">Sarmoya foydasi (ROI)</p>
+                                <p id="result-roi" class="font-heading font-bold text-lg text-gold-400 mt-0.5">42.9%</p>
+                            </div>
+                        </div>
+
+                        <!-- Vizual marja progress bar -->
+                        <div>
+                            <div class="flex justify-between text-[11px] text-slate-400 mb-1.5">
+                                <span>Rentabellik darajasi</span>
+                                <span id="margin-status-text" class="text-emerald-400 font-medium">Optimal</span>
+                            </div>
+                            <div class="w-full h-2 bg-navy-800 rounded-full overflow-hidden">
+                                <div id="margin-bar" class="h-full bg-gradient-to-r from-emerald-500 to-teal-400 rounded-full transition-all duration-500" style="width: 30%"></div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Bog‘lanish Bo‘limi -->
+    <section id="boglanish" class="py-16 sm:py-24 bg-white dark:bg-navy-900/50 border-t border-slate-200/70 dark:border-slate-800/70">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="max-w-3xl mx-auto text-center mb-14 reveal-item">
+                <span class="inline-block px-3.5 py-1.5 rounded-xl bg-emerald-500/10 text-emerald-700 dark:text-emerald-400 font-semibold text-xs uppercase tracking-wider mb-3">
+                    Hamkorlik va Muloqot
+                </span>
+                <h2 class="font-heading font-extrabold text-3xl sm:text-4xl text-navy-900 dark:text-white">
+                    Men bilan bog‘lanish
+                </h2>
+                <p class="text-slate-600 dark:text-slate-400 mt-3 text-base">
+                    Buxgalteriya hisobi, savdo boshqaruvi yoki hamkorlik takliflari bo‘yicha bemalol murojaat qiling.
+                </p>
+            </div>
+
+            <div class="grid lg:grid-cols-12 gap-8 items-start">
+                <!-- Aloqa kanallari -->
+                <div class="lg:col-span-5 space-y-4">
+                    <div class="reveal-item group spotlight-card bg-slate-50 dark:bg-navy-900 p-5 rounded-3xl border border-slate-200/80 dark:border-slate-800 flex items-center justify-between gap-4 hover:border-sky-500/50 transition">
+                        <a href="https://t.me/Azamat3555" target="_blank" rel="noopener noreferrer" class="relative z-10 flex items-center gap-4">
+                            <div class="icon-box w-12 h-12 rounded-2xl bg-sky-500/15 text-sky-500 flex items-center justify-center text-xl shrink-0">
+                                <i class="fa-brands fa-telegram anim-telegram"></i>
+                            </div>
+                            <div>
+                                <p class="text-xs text-slate-500 dark:text-slate-400">Telegram</p>
+                                <p class="font-heading font-bold text-sm sm:text-base text-navy-900 dark:text-white group-hover:text-sky-600 dark:group-hover:text-sky-400 transition">@Azamat3555</p>
+                            </div>
+                        </a>
+                        <button type="button" onclick="copyText('@Azamat3555', 'Telegram manzili nusxalandi')" class="relative z-10 px-3.5 py-2 rounded-xl bg-white dark:bg-navy-800 border border-slate-200 dark:border-slate-700 text-xs font-semibold hover:border-emerald-500 hover:text-emerald-600 dark:hover:text-emerald-400 transition shrink-0">
+                            Nusxalash
+                        </button>
+                    </div>
+
+                    <div class="reveal-item group spotlight-card bg-slate-50 dark:bg-navy-900 p-5 rounded-3xl border border-slate-200/80 dark:border-slate-800 flex items-center justify-between gap-4 hover:border-emerald-500/50 transition">
+                        <a href="tel:+998912233555" class="relative z-10 flex items-center gap-4">
+                            <div class="icon-box w-12 h-12 rounded-2xl bg-emerald-500/15 text-emerald-500 flex items-center justify-center text-xl shrink-0">
+                                <i class="fa-solid fa-phone anim-phone"></i>
+                            </div>
+                            <div>
+                                <p class="text-xs text-slate-500 dark:text-slate-400">Telefon raqam</p>
+                                <p class="font-heading font-bold text-sm sm:text-base text-navy-900 dark:text-white group-hover:text-emerald-600 dark:group-hover:text-emerald-400 transition">+998 91 223 35 55</p>
+                            </div>
+                        </a>
+                        <button type="button" onclick="copyText('+998 91 223 35 55', 'Telefon raqami nusxalandi')" class="relative z-10 px-3.5 py-2 rounded-xl bg-white dark:bg-navy-800 border border-slate-200 dark:border-slate-700 text-xs font-semibold hover:border-emerald-500 hover:text-emerald-600 dark:hover:text-emerald-400 transition shrink-0">
+                            Nusxalash
+                        </button>
+                    </div>
+
+                    <div class="reveal-item group spotlight-card bg-slate-50 dark:bg-navy-900 p-5 rounded-3xl border border-slate-200/80 dark:border-slate-800 flex items-center justify-between gap-4 hover:border-pink-500/50 transition">
+                        <a href="https://instagram.com/yunusov__212" target="_blank" rel="noopener noreferrer" class="relative z-10 flex items-center gap-4">
+                            <div class="icon-box w-12 h-12 rounded-2xl bg-pink-500/15 text-pink-500 flex items-center justify-center text-xl shrink-0">
+                                <i class="fa-brands fa-instagram anim-insta"></i>
+                            </div>
+                            <div>
+                                <p class="text-xs text-slate-500 dark:text-slate-400">Instagram</p>
+                                <p class="font-heading font-bold text-sm sm:text-base text-navy-900 dark:text-white group-hover:text-pink-600 dark:group-hover:text-pink-400 transition">@yunusov__212</p>
+                            </div>
+                        </a>
+                        <button type="button" onclick="copyText('@yunusov__212', 'Instagram sahifasi nusxalandi')" class="relative z-10 px-3.5 py-2 rounded-xl bg-white dark:bg-navy-800 border border-slate-200 dark:border-slate-700 text-xs font-semibold hover:border-emerald-500 hover:text-emerald-600 dark:hover:text-emerald-400 transition shrink-0">
+                            Nusxalash
+                        </button>
+                    </div>
+                </div>
+
+                <!-- Xabar yuborish formasi -->
+                <div class="reveal-item spotlight-card lg:col-span-7 bg-slate-50 dark:bg-navy-900 p-6 sm:p-8 rounded-3xl border border-slate-200/80 dark:border-slate-800">
+                    <form id="contact-form" class="relative z-10 space-y-5">
+                        <div class="grid sm:grid-cols-2 gap-4">
+                            <div>
+                                <label for="sender-name" class="block text-sm font-semibold text-slate-700 dark:text-slate-200 mb-2">Ismingiz</label>
+                                <input type="text" id="sender-name" required placeholder="Masalan: Sardor Karimov" class="w-full px-4 py-3.5 rounded-2xl bg-white dark:bg-navy-800 border border-slate-200 dark:border-slate-700 text-sm focus:outline-none focus:ring-2 focus:ring-emerald-500 transition">
+                            </div>
+                            <div>
+                                <label for="sender-contact" class="block text-sm font-semibold text-slate-700 dark:text-slate-200 mb-2">Telefon yoki Telegram</label>
+                                <input type="text" id="sender-contact" required placeholder="+998 90 ... yoki @username" class="w-full px-4 py-3.5 rounded-2xl bg-white dark:bg-navy-800 border border-slate-200 dark:border-slate-700 text-sm focus:outline-none focus:ring-2 focus:ring-emerald-500 transition">
+                            </div>
+                        </div>
+
+                        <div>
+                            <label for="sender-topic" class="block text-sm font-semibold text-slate-700 dark:text-slate-200 mb-2">Murojaat mavzusi</label>
+                            <select id="sender-topic" class="w-full px-4 py-3.5 rounded-2xl bg-white dark:bg-navy-800 border border-slate-200 dark:border-slate-700 text-sm focus:outline-none focus:ring-2 focus:ring-emerald-500 transition">
+                                <option value="Buxgalteriya hisobi">Buxgalteriya va moliyaviy hisob-kitob</option>
+                                <option value="Uzum Market savdo">Uzum Market va savdo boshqaruvi</option>
+                                <option value="Hamkorlik">Hamkorlik va loyihalar</option>
+                                <option value="Boshqa">Boshqa masala</option>
+                            </select>
+                        </div>
+
+                        <div>
+                            <label for="sender-message" class="block text-sm font-semibold text-slate-700 dark:text-slate-200 mb-2">Xabaringiz matni</label>
+                            <textarea id="sender-message" rows="4" required placeholder="Taklif yoki savolingizni shu yerga yozing..." class="w-full px-4 py-3.5 rounded-2xl bg-white dark:bg-navy-800 border border-slate-200 dark:border-slate-700 text-sm focus:outline-none focus:ring-2 focus:ring-emerald-500 transition resize-none"></textarea>
+                        </div>
+
+                        <div class="grid sm:grid-cols-2 gap-3 pt-1">
+                            <button type="submit" class="btn-shimmer group w-full py-4 rounded-2xl bg-gradient-to-r from-navy-900 to-emerald-700 dark:from-emerald-500 dark:to-teal-500 text-white dark:text-navy-950 font-bold text-sm shadow-lg hover:opacity-95 transition flex items-center justify-center gap-2">
+                                <i class="fa-solid fa-paper-plane anim-telegram"></i>
+                                <span>Sayt orqali yuborish</span>
+                            </button>
+                            <button type="button" id="send-telegram-direct" class="group w-full py-4 rounded-2xl bg-sky-500/15 hover:bg-sky-500/25 text-sky-700 dark:text-sky-300 border border-sky-500/30 font-bold text-sm transition flex items-center justify-center gap-2">
+                                <i class="fa-brands fa-telegram text-base anim-telegram"></i>
+                                <span>Telegramda ochish</span>
+                            </button>
+                        </div>
+                    </form>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Pastki Qism (Footer) -->
+<!-- ... existing code ... -->
+        // 5. Kengaytirilgan Savdo va Oylik Foyda Kalkulyatori mantiqi
+        const revenueInput = document.getElementById('calc-revenue');
+        const quantityInput = document.getElementById('calc-quantity');
+        const costInput = document.getElementById('calc-cost');
+        const expensesInput = document.getElementById('calc-expenses');
+        const resetCalcBtn = document.getElementById('reset-calc');
+
+        const resultMonthlyProfitEl = document.getElementById('result-monthly-profit');
+        const resultUnitProfitEl = document.getElementById('result-unit-profit');
+        const resultMarginEl = document.getElementById('result-margin');
+        const resultRoiEl = document.getElementById('result-roi');
+        const profitBadgeEl = document.getElementById('profit-badge');
+        const marginBarEl = document.getElementById('margin-bar');
+        const marginStatusTextEl = document.getElementById('margin-status-text');
+
+        function formatNumber(num) {
+            return Math.round(num).toString().replace(/\B(?=(\d{3})+(?!\d))/g, ' ');
+        }
+
+        function calculateProfit() {
+            const revenue = parseFloat(revenueInput.value) || 0;
+            const quantity = Math.max(0, parseInt(quantityInput.value) || 0);
+            const cost = parseFloat(costInput.value) || 0;
+            const expenses = parseFloat(expensesInput.value) || 0;
+
+            const unitTotalCost = cost + expenses;
+            const unitProfit = revenue - unitTotalCost;
+            const monthlyProfit = unitProfit * quantity;
+            const margin = revenue > 0 ? ((unitProfit / revenue) * 100) : 0;
+            const roi = unitTotalCost > 0 ? ((unitProfit / unitTotalCost) * 100) : 0;
+
+            resultMonthlyProfitEl.textContent = `${formatNumber(monthlyProfit)} so‘m`;
+            resultUnitProfitEl.textContent = `${formatNumber(unitProfit)} so‘m`;
+            resultMarginEl.textContent = `${margin.toFixed(1)}%`;
+            resultRoiEl.textContent = `${roi.toFixed(1)}%`;
+
+            const clampedMargin = Math.max(0, Math.min(100, margin));
+            marginBarEl.style.width = `${clampedMargin}%`;
+
+            if (unitProfit > 0) {
+                resultMonthlyProfitEl.className = 'font-heading font-extrabold text-3xl sm:text-4xl text-emerald-400';
+                profitBadgeEl.className = 'px-2.5 py-1 rounded-lg bg-emerald-500/20 text-emerald-400 text-xs font-bold';
+                profitBadgeEl.textContent = margin >= 25 ? 'Yuqori rentabellik' : 'Foydali savdo';
+                marginBarEl.className = 'h-full bg-gradient-to-r from-emerald-500 to-teal-400 rounded-full transition-all duration-500';
+                marginStatusTextEl.className = 'text-emerald-400 font-medium';
+                marginStatusTextEl.textContent = margin >= 25 ? 'A’lo ko‘rsatkich' : 'Barqaror';
+            } else if (unitProfit === 0) {
+                resultMonthlyProfitEl.className = 'font-heading font-extrabold text-3xl sm:text-4xl text-amber-400';
+                profitBadgeEl.className = 'px-2.5 py-1 rounded-lg bg-amber-500/20 text-amber-400 text-xs font-bold';
+                profitBadgeEl.textContent = 'Zararsizlik nuqtasi';
+                marginBarEl.className = 'h-full bg-amber-400 rounded-full transition-all duration-500';
+                marginStatusTextEl.className = 'text-amber-400 font-medium';
+                marginStatusTextEl.textContent = '0% marja';
+            } else {
+                resultMonthlyProfitEl.className = 'font-heading font-extrabold text-3xl sm:text-4xl text-rose-400';
+                profitBadgeEl.className = 'px-2.5 py-1 rounded-lg bg-rose-500/20 text-rose-400 text-xs font-bold';
+                profitBadgeEl.textContent = 'Zarar ko‘rsatkichi';
+                marginBarEl.className = 'h-full bg-rose-500 rounded-full transition-all duration-500';
+                marginStatusTextEl.className = 'text-rose-400 font-medium';
+                marginStatusTextEl.textContent = 'Manfiy marja';
+            }
+        }
+
+        [revenueInput, quantityInput, costInput, expensesInput].forEach(input => {
+            input.addEventListener('input', calculateProfit);
+        });
+
+        resetCalcBtn.addEventListener('click', () => {
+            revenueInput.value = 250000;
+            quantityInput.value = 40;
+            costInput.value = 140000;
+            expensesInput.value = 35000;
+            calculateProfit();
+            showToast('Yangilandi', 'Kalkulyator namuna qiymatlariga qaytarildi.');
+        });
+
+        // Boshlang'ich hisob-kitobni ishga tushirish
+        calculateProfit();
+
+        // 6. Aloqa formasini yuborish va Telegramga to'g'ridan-to'g'ri uzatish
+        const contactForm = document.getElementById('contact-form');
+        const sendTelegramDirectBtn = document.getElementById('send-telegram-direct');
+
+        contactForm.addEventListener('submit', (e) => {
+            e.preventDefault();
+            const senderName = document.getElementById('sender-name').value.trim();
+            showToast('Xabaringiz qabul qilindi!', `Rahmat, ${senderName}! Azamat Yunusov tez orada siz bilan bog‘lanadi.`);
+            contactForm.reset();
+        });
+
+        sendTelegramDirectBtn.addEventListener('click', () => {
+            const name = document.getElementById('sender-name').value.trim() || 'Mijoz';
+            const contact = document.getElementById('sender-contact').value.trim();
+            const topic = document.getElementById('sender-topic').value;
+            const msg = document.getElementById('sender-message').value.trim();
+
+            const fullText = `Assalomu alaykum, Azamat!\nIsmim: ${name}${contact ? `\nAloqa: ${contact}` : ''}\nMavzu: ${topic}${msg ? `\nXabar: ${msg}` : ''}`;
+            const tgUrl = `https://t.me/Azamat3555?text=${encodeURIComponent(fullText)}`;
+            window.open(tgUrl, '_blank', 'noopener,noreferrer');
+        });
+
+        // 7. Kursor Spotlight va 3D Tilt Mikro-Animatsiyasi
+        document.querySelectorAll('.spotlight-card').forEach(card => {
+            card.addEventListener('mousemove', (e) => {
+                const rect = card.getBoundingClientRect();
+                const x = e.clientX - rect.left;
+                const y = e.clientY - rect.top;
+                card.style.setProperty('--mouse-x', `${x}px`);
+                card.style.setProperty('--mouse-y', `${y}px`);
+
+                if (card.classList.contains('tilt-card') && window.innerWidth >= 1024) {
+                    const rotateX = ((y / rect.height) - 0.5) * -5;
+                    const rotateY = ((x / rect.width) - 0.5) * 5;
+                    card.style.transform = `perspective(1000px) rotateX(${rotateX}deg) rotateY(${rotateY}deg) translateY(-4px)`;
+                }
+            });
+
+            card.addEventListener('mouseleave', () => {
+                if (card.classList.contains('tilt-card')) {
+                    card.style.transform = '';
+                }
+            });
+        });
+
+        // 8. Scroll-Reveal va Ko'nikma Progress Barlarini jonlantirish
+        const revealObserver = new IntersectionObserver((entries) => {
+            entries.forEach((entry) => {
+                if (entry.isIntersecting) {
+                    entry.target.classList.add('is-visible');
+                    const skillBars = entry.target.querySelectorAll('.skill-fill');
+                    skillBars.forEach(bar => {
+                        bar.style.width = bar.dataset.width;
+                    });
+                    revealObserver.unobserve(entry.target);
+                }
+            });
+        }, { threshold: 0.12 });
+
+        document.querySelectorAll('.reveal-item').forEach((el, idx) => {
+            el.style.transitionDelay = `${(idx % 3) * 80}ms`;
+            revealObserver.observe(el);
+        });
+
+        // 9. Yuqori Scroll Progress chizig'i
+        const scrollProgress = document.getElementById('scroll-progress');
+        window.addEventListener('scroll', () => {
+            const scrollTop = window.scrollY;
+            const docHeight = document.documentElement.scrollHeight - window.innerHeight;
+            const progress = docHeight > 0 ? (scrollTop / docHeight) * 100 : 0;
+            scrollProgress.style.width = `${progress}%`;
+        }, { passive: true });
+    </script>
+</body>
+</html>
